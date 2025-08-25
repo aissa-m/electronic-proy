@@ -1,0 +1,13 @@
+---
+const { session_id } = Astro.url.searchParams;
+---
+<html lang="es">
+  <head><meta charset="utf-8" /><title>Gracias</title></head>
+  <body style="font-family:system-ui;max-width:720px;margin:40px auto;padding:16px">
+    <h1>¡Gracias por tu compra!</h1>
+    <p>Tu pago fue procesado correctamente.</p>
+    <p>ID de sesión: <code>{session_id}</code></p>
+    <p>Revisa tu email; te hemos enviado el código.</p>
+    <a href="/">Volver</a>
+  </body>
+</html>

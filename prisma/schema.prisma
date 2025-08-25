@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model verification_codes {
+  id         String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email      String
+  code_hash  String
+  session_id String              @unique
+  status     verification_status @default(ISSUED)
+  created_at DateTime            @default(now()) @db.Timestamptz(6)
+  used_at    DateTime?           @db.Timestamptz(6)
+  expires_at DateTime            @db.Timestamptz(6)
+  metadata   Json?
+
+  @@index([email], map: "idx_vc_email")
+  @@index([expires_at], map: "idx_vc_expires")
+  @@index([status], map: "idx_vc_status")
+}
+
+enum verification_status {
+  ISSUED
+  USED
+  REVOKED
+  EXPIRED
+}
